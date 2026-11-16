@@ -2,6 +2,7 @@ import { StatusBar } from 'expo-status-bar';
 import { StyleSheet, Text, View } from 'react-native';
 import { NavigationContainer } from '@react-navigation/native';
 import { createBottomTabNavigator } from '@react-navigation/bottom-tabs';
+import { FontAwesome6, Ionicons } from '@expo/vector-icons';
 import Feed from './Feed'
 import Map from './Map'
 import AddCat from './AddCat'
@@ -16,12 +17,46 @@ export default function App() {
   return (
     <NavigationContainer>
       <Tab.Navigator>
-        <Tab.Screen name="Feed" component={Feed} />
-        <Tab.Screen name="Map" component={Map} />
-        <Tab.Screen name="Add Cat" component={AddCat} />
-        <Tab.Screen name="Collection" component={Collection} />
-        <Tab.Screen name="Profile" component={MyProfile} />
-        <Tab.Screen name="Firebase Test" component={FirebaseTest} />
+
+        <Tab.Screen
+          name="Collection"
+          component={Collection}
+          options={{
+            tabBarIcon: ({ color, size }) => (
+              <FontAwesome6 name="cat" size={size} color={color} />
+            ),
+          }}
+        />
+
+        <Tab.Screen
+          name="Map"
+          component={Map}
+          options={{
+            tabBarIcon: ({ color, size }) => (
+              <FontAwesome6 name="map-location-dot" size={size} color={color} />
+            ),
+          }}
+        />
+
+        <Tab.Screen
+          name="Add Cat"
+          component={AddCat}
+          options={{
+            tabBarIcon: ({ color, size }) => (
+              <FontAwesome6 name="camera" size={size} color={color} />
+            ),
+          }}
+        />
+
+        <Tab.Screen
+          name="Profile"
+          component={MyProfile}
+          options={{
+            tabBarIcon: ({ color, size }) => (
+              <Ionicons name="person" size={size} color={color} />
+            ),
+          }}
+        />
       </Tab.Navigator>
     </NavigationContainer>
   );
