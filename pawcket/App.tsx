@@ -57,6 +57,16 @@ export default function App() {
             ),
           }}
         />
+
+        <Tab.Screen
+          name="Firebase Test"
+          component={FirebaseTest}
+          options={{
+            tabBarIcon: ({ color, size }) => (
+              <FontAwesome6 name="burger" size={size} color={color} />
+            ),
+          }}
+        />
       </Tab.Navigator>
     </NavigationContainer>
   );
