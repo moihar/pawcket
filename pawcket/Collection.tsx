@@ -1,12 +1,20 @@
 import { StatusBar } from 'expo-status-bar';
 import { useEffect, useState } from 'react';
-import { StyleSheet, FlatList, Text, View, Image, Flatlist, ActivityIndicator, Alert } from 'react-native';
+import { StyleSheet, FlatList, Text, View, Image, Flatlist, ActivityIndicator, Alert, TouchableOpacity } from 'react-native';
 import { onAuthStateChanged } from 'firebase/auth';
 import { auth } from './config/firebase';
 import { subscribeToCats } from './services/Cats';
 import { Cat } from './types/Cat';
+import { NativeStackScreenProps } from '@react-navigation/native-stack';
+import { CollectionStackParamList } from './types/Navigation';
 
-export default function Collection() {
+
+type Props = NativeStackScreenProps<
+  CollectionStackParamList,
+  'MyCollection'
+>;
+
+export default function Collection({ navigation }: Props) {
   const [cats, setCats] = useState<Cat[]>([]);
   const [loading, setLoading] = useState(true);
   const [userId, setUserId] = useState<string | null>(null);
@@ -46,7 +54,10 @@ export default function Collection() {
 
   function renderCat({ item }: { item: Cat }) {
     return (
-      <View style={styles.catCard}>
+      <TouchableOpacity
+        style={styles.catCard}
+        onPress={() => navigation.navigate('CatProfile', { cat: item })}
+      >
         {item.photoUri ? (
           <Image
             source={{ uri: item.photoUri }}
@@ -63,7 +74,7 @@ export default function Collection() {
         <Text style={styles.catDescription}>
           {item.description}
         </Text>
-      </View>
+      </TouchableOpacity>
     );
   }
 

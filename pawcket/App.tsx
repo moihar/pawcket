@@ -6,7 +6,7 @@ import { FontAwesome6, Ionicons } from '@expo/vector-icons';
 import Feed from './Feed'
 import Map from './Map'
 import AddCat from './AddCat'
-import Collection from './Collection'
+import CollectionStack from './CollectionStack';
 import MyProfile from './MyProfile'
 import FirebaseTest from './FirebaseTest'
 import { useState, useEffect } from 'react';
@@ -34,8 +34,9 @@ export default function App() {
 
         <Tab.Screen
           name="Collection"
-          component={Collection}
+          component={CollectionStack}
           options={{
+            headerShown: false,
             tabBarIcon: ({ color, size }) => (
               <FontAwesome6 name="cat" size={size} color={color} />
             ),
