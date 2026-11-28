@@ -9,11 +9,25 @@ import AddCat from './AddCat'
 import Collection from './Collection'
 import MyProfile from './MyProfile'
 import FirebaseTest from './FirebaseTest'
+import { useState, useEffect } from 'react';
+import Splash from './Splash';
 
   
 const Tab = createBottomTabNavigator();
   
 export default function App() {
+  const [showSplash, setShowSplash] = useState(true);
+
+  useEffect(() => {
+    const timer = setTimeout(() => {
+      setShowSplash(false);
+    }, 2000);
+    return () => clearTimeout(timer);
+  }, []);
+
+  if (showSplash) {
+    return <Splash />;
+  }
   return (
     <NavigationContainer>
       <Tab.Navigator>
