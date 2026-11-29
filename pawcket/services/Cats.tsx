@@ -5,7 +5,9 @@ import { Cat } from '../types/Cat';
 export async function addCat(
   name: string,
   description: string,
-  photoUri: string
+  photoUri: string,
+  latitude: number,
+  longitude: number
 ) {
   const user = auth.currentUser;
 
@@ -23,6 +25,8 @@ export async function addCat(
     name,
     description,
     photoUri,
+    latitude,
+    longitude,
     createdAt: Date.now(),
   };
 

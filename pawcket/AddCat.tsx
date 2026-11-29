@@ -6,6 +6,7 @@ import { useState } from 'react';
 import * as ImagePicker from 'expo-image-picker';
 import { addCat } from './services/Cats';
 import { saveCatImage } from './services/Images';
+import * as Location from 'expo-location';
 
 export default function AddCat() {
   const [imageUri, setImageUri] = useState<string | null>(null);
@@ -44,6 +45,20 @@ export default function AddCat() {
     }
   }
 
+  async function getLocation() {
+    const permission =
+      await Location.requestForegroundPermissionsAsync();
+
+    if (!permission.granted) {
+      throw new Error('Location permission was denied.');
+    }
+
+    const location = await Location.getCurrentPositionAsync({});
+
+    return location.coords;
+  }
+
+
   async function handleSaveCat() {
     if (!name.trim()) {
         Alert.alert('Please enter a name for the cat.');
@@ -58,9 +73,11 @@ export default function AddCat() {
     let savedPhotoUri: string | null = null;
 
     try {
+
+        const coords = await getLocation();
         savedPhotoUri = saveCatImage(imageUri);
 
-        await addCat(name.trim(), description.trim(), savedPhotoUri);
+        await addCat(name.trim(), description.trim(), savedPhotoUri, coords.latitude, coords.longitude);
 
         Alert.alert('Success!', `${name} was added!`);
 
