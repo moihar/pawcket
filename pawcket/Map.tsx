@@ -76,7 +76,27 @@ export default function Map() {
             title='Haaga-Helia' 
         />
 
+
         {cats.map((cat) => {
+            const encounters = Object.values(cat.encounters ?? {});
+
+            if (encounters.length > 0) {
+                return encounters.map((encounter) => (
+                <Marker
+                    key={`${cat.id}-${encounter.id}`}
+                    coordinate={{
+                        latitude: encounter.latitude,
+                        longitude: encounter.longitude,
+                    }}
+                    title={cat.name}
+                    description={
+                        new Date(encounter.createdAt).toLocaleString('fi-FI')
+                    }
+                    pinColor="#C68F8D"
+                />
+                ));
+            }
+
             if (cat.latitude === undefined || cat.longitude === undefined) {
                 return null;
             }
@@ -89,11 +109,14 @@ export default function Map() {
                     longitude: cat.longitude,
                 }}
                 title={cat.name}
-                description={cat.description}
+                description={
+                    new Date(cat.createdAt).toLocaleString('fi-FI')
+                }
                 pinColor="#C68F8D"
                 />
             );
         })}
+
 
     </MapView>
   );

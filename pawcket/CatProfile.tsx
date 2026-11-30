@@ -2,6 +2,10 @@
 import { View, Text, Image, ScrollView, StyleSheet } from 'react-native';
 import { NativeStackScreenProps } from '@react-navigation/native-stack';
 import { CollectionStackParamList } from './types/Navigation';
+import { useState, useEffect } from 'react';
+import { ref, onValue } from 'firebase/database';
+import { auth, db } from './config/firebase';
+import { Cat } from './types/Cat';
 
 type Props = NativeStackScreenProps<
   CollectionStackParamList,
@@ -9,36 +13,100 @@ type Props = NativeStackScreenProps<
 >;
 
 export default function CatProfile({ route }: Props) {
-  const { cat } = route.params;
+    const [cat, setCat] = useState<Cat>(route.params.cat);
 
-  return (
-    <ScrollView contentContainerStyle={styles.container}>
-      {cat.photoUri ? (
-        <Image
-          source={{ uri: cat.photoUri }}
-          style={styles.image}
-        />
-      ) : (
-        <View style={styles.placeholder}>
-          <Text>No photo</Text>
-        </View>
-      )}
+    useEffect(() => {
+        const user = auth.currentUser;
 
-      <Text style={styles.name}>{cat.name}</Text>
+        if (!user) {
+            return;
+        }
 
-      <Text style={styles.sectionTitle}>About</Text>
+        const catRef = ref(
+            db,
+            `users/${user.uid}/cats/${route.params.cat.id}`
+        );
 
-      <Text style={styles.description}>
-        {cat.description || 'No description yet.'}
-      </Text>
+        const unsubscribe = onValue(catRef, (snapshot) => {
+            if (snapshot.exists()) {
+            setCat(snapshot.val());
+            }
+        });
 
-      <Text style={styles.sectionTitle}>First collected</Text>
+        return () => unsubscribe();
+    }, [route.params.cat.id]);
 
-      <Text style={styles.date}>
-        {new Date(cat.createdAt).toLocaleDateString('fi-FI')}
-      </Text>
-    </ScrollView>
-  );
+    const encounters = Object.values(cat.encounters ?? {});
+
+    encounters.sort((a, b) => b.createdAt - a.createdAt);
+    
+
+    return (
+        <ScrollView contentContainerStyle={styles.container}>
+        {cat.photoUri ? (
+            <Image
+            source={{ uri: cat.photoUri }}
+            style={styles.image}
+            />
+        ) : (
+            <View style={styles.placeholder}>
+            <Text>No photo</Text>
+            </View>
+        )}
+
+        <Text style={styles.name}>{cat.name}</Text>
+
+        <Text style={styles.sectionTitle}>About</Text>
+
+        <Text style={styles.description}>
+            {cat.description || 'No description yet.'}
+        </Text>
+
+        <Text style={styles.sectionTitle}>First collected</Text>
+
+        <Text style={styles.date}>
+            {new Date(cat.createdAt).toLocaleDateString('fi-FI')}
+        </Text>
+
+
+        <Text style={styles.sectionTitle}>Encounter history</Text>
+        <Text style={styles.encounterCount}>
+            Total encounters: {encounters.length}
+        </Text>
+
+        {encounters.length === 0 && (
+            <Text style={styles.emptyText}>
+                No recorded encounters yet.
+            </Text>
+        )}
+
+        {encounters.map((encounter) => (
+            <View
+                key={encounter.id}
+                style={styles.encounterCard}
+            >
+                {encounter.photoUri && (
+                    <Image
+                        source={{ uri: encounter.photoUri }}
+                        style={styles.encounterImage}
+                    />
+                )}
+
+                <View style={styles.encounterInfo}>
+                <Text style={styles.encounterDate}>
+                    {new Date(encounter.createdAt).toLocaleString('fi-FI')}
+                </Text>
+
+                <Text style={styles.encounterDescription}>
+                    {encounter.description || 'No description.'}
+                </Text>
+                </View>
+            </View>
+        ))}
+
+
+        </ScrollView>
+    );
 }
 
 const styles = StyleSheet.create({
@@ -79,4 +147,39 @@ const styles = StyleSheet.create({
     fontSize: 16,
     color: '#666',
   },
+  encounterCount: {
+        fontSize: 16,
+        color: '#666',
+        marginBottom: 15,
+    },
+    emptyText: {
+        fontSize: 14,
+        color: '#666',
+        marginBottom: 15,
+    },
+    encounterCard: {
+        flexDirection: 'row',
+        backgroundColor: '#f5f5f5',
+        borderRadius: 10,
+        padding: 10,
+        marginBottom: 12,
+    },
+    encounterImage: {
+        width: 100,
+        height: 100,
+        borderRadius: 8,
+        marginRight: 12,
+    },
+    encounterInfo: {
+        flex: 1,
+    },
+    encounterDate: {
+        fontSize: 14,
+        fontWeight: 'bold',
+        marginBottom: 8,
+    },
+    encounterDescription: {
+        fontSize: 14,
+        color: '#666',
+    },
 });
