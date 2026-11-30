@@ -1,10 +1,9 @@
-
 import { createNativeStackNavigator } from '@react-navigation/native-stack';
-import { AddCatStackParamList } from './types/Navigation';
+import { AddCatStackParamList } from '../types/Navigation';
 
-import AddCatMenu from './AddCatMenu';
-import AddCat from './AddCat';
-import AddEncounter from './AddEncounter';
+import AddCatMenu from '../screens/AddCatMenu';
+import AddCat from '../screens/AddCat';
+import AddEncounter from '../screens/AddEncounter';
 
 const Stack = createNativeStackNavigator<AddCatStackParamList>();
 

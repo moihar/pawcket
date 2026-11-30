@@ -122,7 +122,12 @@ const styles = StyleSheet.create({
 });
 
 const progressWidths = StyleSheet.create(
-  Array.from({ length: 101 }, (_, index) => ({
-    width: `${index}%` as `${number}%`,
-  }))
+  Object.fromEntries(
+    Array.from({ length: 101 }, (_, index) => [
+      index,
+      {
+        width: `${index}%` as `${number}%`,
+      },
+    ])
+  )
 );

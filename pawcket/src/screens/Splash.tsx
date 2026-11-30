@@ -6,7 +6,7 @@ export default function Splash() {
     <View style={styles.container}>
       <StatusBar hidden />
       <Image
-        source={require('./assets/splash2.png')}
+        source={require('../../assets/splash2.png')}
         style={styles.image}
         resizeMode="cover"
       />

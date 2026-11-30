@@ -1,11 +1,11 @@
 import { StatusBar } from 'expo-status-bar';
 import { StyleSheet, Text, View, Button, Image, Alert, TextInput, ScrollView } from 'react-native';
 import { getAuth } from "firebase/auth";
-import { app } from "./config/firebase";
+import { app } from "../config/firebase";
 import { useState } from 'react';
 import * as ImagePicker from 'expo-image-picker';
-import { addCat } from './services/Cats';
-import { saveCatImage } from './services/Images';
+import { addCat } from '../services/Cats';
+import { saveCatImage } from '../services/Images';
 import * as Location from 'expo-location';
 
 export default function AddCat() {

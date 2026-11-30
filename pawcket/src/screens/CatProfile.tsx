@@ -3,11 +3,11 @@ import { NativeStackScreenProps } from '@react-navigation/native-stack';
 import { CollectionStackParamList } from './types/Navigation';
 import { useState, useEffect } from 'react';
 import { ref, onValue } from 'firebase/database';
-import { auth, db } from './config/firebase';
-import { Cat } from './types/Cat';
-import FriendshipProgress from './components/FriendshipProgress';
-import { getEncounterCount } from './utils/Encounters';
-import { updateCat, deleteCat } from './services/Cats';
+import { auth, db } from '../config/firebase';
+import { Cat } from '../types/Cat';
+import FriendshipProgress from '../components/FriendshipProgress';
+import { getEncounterCount } from '../utils/Encounters';
+import { updateCat, deleteCat } from '../services/Cats';
 
 type Props = NativeStackScreenProps<
   CollectionStackParamList,

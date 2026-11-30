@@ -4,9 +4,9 @@ import { StyleSheet, Text, View, Alert } from 'react-native';
 import MapView, { Marker } from 'react-native-maps';
 import * as Location from 'expo-location';
 import { onAuthStateChanged } from 'firebase/auth';
-import { auth } from './config/firebase';
-import { subscribeToCats } from './services/Cats';
-import { Cat } from './types/Cat';
+import { auth } from '../config/firebase';
+import { subscribeToCats } from '../services/Cats';
+import { Cat } from '../types/Cat';
 
 
 

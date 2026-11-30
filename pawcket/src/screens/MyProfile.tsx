@@ -1,10 +1,10 @@
 import { useState, useEffect } from 'react';
 import { View, Text, ScrollView, StyleSheet, ActivityIndicator, Image, TextInput, Button, Alert } from 'react-native';
 import { Ionicons } from '@expo/vector-icons';
-import { auth } from './config/firebase';
-import { subscribeToCats } from './services/Cats';
-import { Cat } from './types/Cat';
-import { getEncounterCount } from './utils/Encounters';
+import { auth } from '../config/firebase';
+import { subscribeToCats } from '../services/Cats';
+import { Cat } from '../types/Cat';
+import { getEncounterCount } from '../utils/Encounters';
 import { signOut } from 'firebase/auth';
 
 

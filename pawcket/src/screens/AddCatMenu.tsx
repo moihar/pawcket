@@ -1,6 +1,6 @@
 import { View, Text, TouchableOpacity, StyleSheet } from 'react-native';
 import { NativeStackScreenProps } from '@react-navigation/native-stack';
-import { AddCatStackParamList } from './types/Navigation';
+import { AddCatStackParamList } from '../types/Navigation';
 
 type Props = NativeStackScreenProps<
   AddCatStackParamList,

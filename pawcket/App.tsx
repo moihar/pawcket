@@ -3,15 +3,15 @@ import { StyleSheet, Text, View, ActivityIndicator } from 'react-native';
 import { NavigationContainer } from '@react-navigation/native';
 import { createBottomTabNavigator } from '@react-navigation/bottom-tabs';
 import { FontAwesome6, Ionicons } from '@expo/vector-icons';
-import Map from './Map'
-import AddCatStack from './AddCatStack'
-import CollectionStack from './CollectionStack';
-import MyProfile from './MyProfile'
+import Map from './src/screens/Map'
+import AddCatStack from './src/navigation/AddCatStack'
+import CollectionStack from './src/navigation/CollectionStack';
+import MyProfile from './src/screens/MyProfile'
 import { useState, useEffect } from 'react';
-import Splash from './Splash';
+import Splash from './src/screens/Splash';
 import { onAuthStateChanged, User } from 'firebase/auth';
-import { auth } from './config/firebase';
-import Login from './Login';
+import { auth } from './src/config/firebase';
+import Login from './src/screens/Login';
 
   
 const Tab = createBottomTabNavigator();

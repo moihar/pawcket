@@ -42,4 +42,4 @@ yarn-error.*
 
 
 # Firebase configuration
-/config/firebase.tsx
+/src/config/firebase.tsx

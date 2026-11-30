@@ -2,12 +2,12 @@ import { StatusBar } from 'expo-status-bar';
 import { useEffect, useState } from 'react';
 import { StyleSheet, FlatList, Text, View, Image, Flatlist, ActivityIndicator, Alert, TouchableOpacity } from 'react-native';
 import { onAuthStateChanged } from 'firebase/auth';
-import { auth } from './config/firebase';
-import { subscribeToCats } from './services/Cats';
-import { Cat } from './types/Cat';
+import { auth } from '../config/firebase';
+import { subscribeToCats } from '../services/Cats';
+import { Cat } from '../types/Cat';
 import { NativeStackScreenProps } from '@react-navigation/native-stack';
-import { CollectionStackParamList } from './types/Navigation';
-import { getFriendship } from './utils/Friendship';
+import { CollectionStackParamList } from '../types/Navigation';
+import { getFriendship } from '../utils/Friendship';
 
 
 type Props = NativeStackScreenProps<

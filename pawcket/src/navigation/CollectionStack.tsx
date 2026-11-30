@@ -1,7 +1,7 @@
 import { createNativeStackNavigator } from '@react-navigation/native-stack';
-import { CollectionStackParamList } from './types/Navigation';
-import Collection from './Collection';
-import CatProfile from './CatProfile';
+import { CollectionStackParamList } from '../types/Navigation';
+import Collection from '../screens/Collection';
+import CatProfile from '../screens/CatProfile';
 
 
 const Stack = createNativeStackNavigator<CollectionStackParamList>();

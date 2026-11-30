@@ -7,11 +7,11 @@ import * as Location from 'expo-location';
 import { File } from 'expo-file-system';
 import { onAuthStateChanged } from 'firebase/auth';
 
-import { auth } from './config/firebase';
-import { Cat } from './types/Cat';
-import { subscribeToCats } from './services/Cats';
-import { addEncounter } from './services/Encounters';
-import { saveCatImage } from './services/Images';
+import { auth } from '../config/firebase';
+import { Cat } from '../types/Cat';
+import { subscribeToCats } from '../services/Cats';
+import { addEncounter } from '../services/Encounters';
+import { saveCatImage } from '../services/Images';
 
 export default function AddEncounter() {
 
