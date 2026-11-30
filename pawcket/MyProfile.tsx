@@ -5,6 +5,7 @@ import { auth } from './config/firebase';
 import { subscribeToCats } from './services/Cats';
 import { Cat } from './types/Cat';
 import { getEncounterCount } from './utils/Encounters';
+import { signOut } from 'firebase/auth';
 
 
 
@@ -44,6 +45,15 @@ export default function MyProfile() {
     (total, cat) => total + getEncounterCount(cat),
     0
   );
+
+  async function handleLogout() {
+    try {
+      await signOut(auth);
+    } catch (error) {
+      console.error('Logout error:', error);
+      Alert.alert('Error', 'Could not log out.');
+    }
+  }
 
   return (
     <ScrollView contentContainerStyle={styles.container}>
@@ -112,6 +122,15 @@ export default function MyProfile() {
           : 'Unknown'}
       </Text>
 
+      <View style={styles.logoutButton}>
+        <Button
+          title="Log out"
+          onPress={handleLogout}
+          color="#B85450"
+        />
+      </View>
+
+
     </ScrollView>
   );
 }
@@ -174,5 +193,9 @@ const styles = StyleSheet.create({
   date: {
     fontSize: 16,
     color: '#666',
+  },
+  logoutButton: {
+    marginTop: 40,
+    marginBottom: 20,
   },
 });
