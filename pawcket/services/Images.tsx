@@ -19,3 +19,14 @@ export function saveCatImage(imageUri: string, catName: string): string {
 }
 
 
+export function deleteCatImage(imageUri: string): void {
+  try {
+    const file = new File(imageUri);
+
+    if (file.exists) {
+      file.delete();
+    }
+  } catch (error) {
+    console.error('Error deleting image:', error);
+  }
+}

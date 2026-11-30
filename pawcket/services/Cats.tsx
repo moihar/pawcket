@@ -1,7 +1,8 @@
-import { ref, push, set, onValue } from "firebase/database";
+import { ref, push, set, onValue, update, remove, get } from "firebase/database";
 import { auth, db } from "../config/firebase";
 import { Cat } from '../types/Cat';
 import { Encounter } from '../types/Encounter';
+import { deleteCatImage } from './Images';
 
 export async function addCat(
   name: string,
@@ -87,4 +88,95 @@ export function subscribeToCats(
   );
 
   return unsubscribe;
+}
+
+
+export async function updateCat(
+  catId: string,
+  name: string,
+  description: string
+) {
+  const user = auth.currentUser;
+
+  if (!user) {
+    throw new Error('You must be logged in.');
+  }
+
+  const catRef = ref(
+    db,
+    `users/${user.uid}/cats/${catId}`
+  );
+
+  await update(catRef, {
+    name,
+    description,
+  });
+}
+
+
+
+export async function deleteCat(catId: string) {
+  const user = auth.currentUser;
+
+  if (!user) {
+    throw new Error('You must be logged in.');
+  }
+
+  const catsRef = ref( db, `users/${user.uid}/cats` );
+
+  const catRef = ref( db, `users/${user.uid}/cats/${catId}`);
+
+  const snapshot = await get(catsRef);
+
+  const cats: Record<string, Cat> =
+    snapshot.val() ?? {};
+
+  const cat = cats[catId];
+
+  if (!cat) {
+    return;
+  }
+
+  const imageUris = new Set<string>();
+
+  if (cat.photoUri) {
+    imageUris.add(cat.photoUri);
+  }
+
+  const encounters = Object.values(
+    cat.encounters ?? {}
+  );
+
+  for (const encounter of encounters) {
+    if (encounter.photoUri) {
+      imageUris.add(encounter.photoUri);
+    }
+  }
+
+  // Preserve images referenced by other cats.
+  for (const otherCat of Object.values(cats)) {
+    if (otherCat.id === catId) {
+      continue;
+    }
+
+    if (otherCat.photoUri) {
+      imageUris.delete(otherCat.photoUri);
+    }
+
+    for (const encounter of Object.values(
+      otherCat.encounters ?? {}
+    )) {
+      if (encounter.photoUri) {
+        imageUris.delete(encounter.photoUri);
+      }
+    }
+  }
+
+  // Delete the Firebase record first.
+  await remove(catRef);
+
+  // Clean up locally stored photographs.
+  for (const imageUri of imageUris) {
+    deleteCatImage(imageUri);
+  }
 }
