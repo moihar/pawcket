@@ -1,6 +1,6 @@
 import { View, Text, Image, ScrollView, StyleSheet, TextInput, Button, Alert } from 'react-native';
 import { NativeStackScreenProps } from '@react-navigation/native-stack';
-import { CollectionStackParamList } from './types/Navigation';
+import { CollectionStackParamList } from '../types/Navigation';
 import { useState, useEffect } from 'react';
 import { ref, onValue } from 'firebase/database';
 import { auth, db } from '../config/firebase';

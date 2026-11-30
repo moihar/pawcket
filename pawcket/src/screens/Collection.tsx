@@ -1,6 +1,6 @@
 import { StatusBar } from 'expo-status-bar';
 import { useEffect, useState } from 'react';
-import { StyleSheet, FlatList, Text, View, Image, Flatlist, ActivityIndicator, Alert, TouchableOpacity } from 'react-native';
+import { StyleSheet, FlatList, Text, View, Image, ActivityIndicator, Alert, TouchableOpacity } from 'react-native';
 import { onAuthStateChanged } from 'firebase/auth';
 import { auth } from '../config/firebase';
 import { subscribeToCats } from '../services/Cats';

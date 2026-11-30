@@ -1,11 +1,9 @@
 import { StatusBar } from 'expo-status-bar';
 import { StyleSheet, Text, View, Button, Image, Alert, TextInput, ScrollView } from 'react-native';
-import { getAuth } from "firebase/auth";
-import { app } from "../config/firebase";
 import { useState } from 'react';
 import * as ImagePicker from 'expo-image-picker';
 import { addCat } from '../services/Cats';
-import { saveCatImage } from '../services/Images';
+import { saveCatImage, deleteCatImage } from '../services/Images';
 import * as Location from 'expo-location';
 
 export default function AddCat() {
@@ -75,7 +73,7 @@ export default function AddCat() {
     try {
 
         const coords = await getLocation();
-        savedPhotoUri = saveCatImage(imageUri);
+        savedPhotoUri = saveCatImage(imageUri, name.trim());
 
         await addCat(name.trim(), description.trim(), savedPhotoUri, coords.latitude, coords.longitude);
 
@@ -90,11 +88,7 @@ export default function AddCat() {
 
       // Delete the copied image if saving to Firebase failed.
       if (savedPhotoUri) {
-        try {
-          new File(savedPhotoUri).delete();
-        } catch (cleanupError) {
-          console.error('Image cleanup failed:', cleanupError);
-        }
+        deleteCatImage(savedPhotoUri);
       }
 
       Alert.alert('Error', 'Could not save the cat.');

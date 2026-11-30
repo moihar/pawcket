@@ -4,7 +4,7 @@ export type Cat = {
   id: string;
   name: string;
   description: string;
-  photoURL?: string;
+  photoUri?: string;
   createdAt: number;
   latitude?: number;
   longitude?: number;

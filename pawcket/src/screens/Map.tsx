@@ -14,7 +14,7 @@ export default function Map() {
 
     const [cats, setCats] = useState<Cat[]>([]);
     const [userId, setUserId] = useState<string | null>(null);
-    const [location, setLocation] = useState(null); // State where location is saved
+    const [location, setLocation] = useState<Location.LocationObject | null>(null); // State where location is saved
 
     useEffect(() => {
         (async () => {
