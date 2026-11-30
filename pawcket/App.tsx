@@ -5,7 +5,7 @@ import { createBottomTabNavigator } from '@react-navigation/bottom-tabs';
 import { FontAwesome6, Ionicons } from '@expo/vector-icons';
 import Feed from './Feed'
 import Map from './Map'
-import AddCat from './AddCat'
+import AddCatStack from './AddCatStack'
 import CollectionStack from './CollectionStack';
 import MyProfile from './MyProfile'
 import FirebaseTest from './FirebaseTest'
@@ -55,8 +55,9 @@ export default function App() {
 
         <Tab.Screen
           name="Add Cat"
-          component={AddCat}
+          component={AddCatStack}
           options={{
+            headerShown: false,
             tabBarIcon: ({ color, size }) => (
               <FontAwesome6 name="camera" size={size} color={color} />
             ),

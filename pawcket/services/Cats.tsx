@@ -1,6 +1,7 @@
 import { ref, push, set, onValue } from "firebase/database";
 import { auth, db } from "../config/firebase";
 import { Cat } from '../types/Cat';
+import { Encounter } from '../types/Encounter';
 
 export async function addCat(
   name: string,
@@ -20,6 +21,27 @@ export async function addCat(
   // Generate a unique ID for the new cat.
   const newCatRef = push(catsRef);
 
+  const firstEncounterRef = push(
+    ref(db, `users/${user.uid}/cats/${newCatRef.key}/encounters`)
+  );
+
+  if (!firstEncounterRef.key) {
+    throw new Error('Could not generate encounter ID.');
+  }
+
+  const createdAt = Date.now();
+
+  const firstEncounter: Encounter = {
+    id: firstEncounterRef.key,
+    description,
+    photoUri,
+    latitude,
+    longitude,
+    createdAt,
+  };
+
+
+
   const cat = {
     id: newCatRef.key,
     name,
@@ -27,7 +49,8 @@ export async function addCat(
     photoUri,
     latitude,
     longitude,
-    createdAt: Date.now(),
+    createdAt,
+    encounters: { [firstEncounter.id]: firstEncounter },
   };
 
   await set(newCatRef, cat);
