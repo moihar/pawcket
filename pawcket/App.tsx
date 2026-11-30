@@ -1,33 +1,52 @@
 import { StatusBar } from 'expo-status-bar';
-import { StyleSheet, Text, View } from 'react-native';
+import { StyleSheet, Text, View, ActivityIndicator } from 'react-native';
 import { NavigationContainer } from '@react-navigation/native';
 import { createBottomTabNavigator } from '@react-navigation/bottom-tabs';
 import { FontAwesome6, Ionicons } from '@expo/vector-icons';
-import Feed from './Feed'
 import Map from './Map'
 import AddCatStack from './AddCatStack'
 import CollectionStack from './CollectionStack';
 import MyProfile from './MyProfile'
-import FirebaseTest from './FirebaseTest'
 import { useState, useEffect } from 'react';
 import Splash from './Splash';
+import { onAuthStateChanged, User } from 'firebase/auth';
+import { auth } from './config/firebase';
+import Login from './Login';
 
   
 const Tab = createBottomTabNavigator();
   
+
 export default function App() {
   const [showSplash, setShowSplash] = useState(true);
+  const [user, setUser] = useState<User | null>(null);
+  const [initializing, setInitializing] = useState(true);
 
   useEffect(() => {
     const timer = setTimeout(() => {
       setShowSplash(false);
-    }, 2000);
+    }, 1500);
+
     return () => clearTimeout(timer);
   }, []);
 
-  if (showSplash) {
+  useEffect(() => {
+    const unsubscribe = onAuthStateChanged(auth, (user) => {
+      setUser(user);
+      setInitializing(false);
+    });
+
+    return () => unsubscribe();
+  }, []);
+
+  if (showSplash || initializing) {
     return <Splash />;
   }
+
+  if (!user) {
+    return <Login />;
+  }
+
   return (
     <NavigationContainer>
       <Tab.Navigator>
@@ -74,15 +93,6 @@ export default function App() {
           }}
         />
 
-        <Tab.Screen
-          name="Firebase Test"
-          component={FirebaseTest}
-          options={{
-            tabBarIcon: ({ color, size }) => (
-              <FontAwesome6 name="burger" size={size} color={color} />
-            ),
-          }}
-        />
       </Tab.Navigator>
     </NavigationContainer>
   );
@@ -96,5 +106,11 @@ const styles = StyleSheet.create({
     backgroundColor: '#fff',
     alignItems: 'center',
     justifyContent: 'center',
+  },
+  loadingContainer: {
+    flex: 1,
+    justifyContent: 'center',
+    alignItems: 'center',
+    backgroundColor: '#fff',
   },
 });

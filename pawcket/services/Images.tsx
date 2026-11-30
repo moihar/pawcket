@@ -17,3 +17,5 @@ export function saveCatImage(imageUri: string, catName: string): string {
   // Return the saved image's URI.
   return destination.uri;
 }
+
+
