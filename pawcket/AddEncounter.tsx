@@ -9,9 +9,9 @@ import { onAuthStateChanged } from 'firebase/auth';
 
 import { auth } from './config/firebase';
 import { Cat } from './types/Cat';
-import { subscribeToCats } from './services/cats';
-import { addEncounter } from './services/encounters';
-import { saveCatImage } from './services/images';
+import { subscribeToCats } from './services/Cats';
+import { addEncounter } from './services/Encounters';
+import { saveCatImage } from './services/Images';
 
 export default function AddEncounter() {
 

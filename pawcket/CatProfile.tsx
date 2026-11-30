@@ -6,6 +6,8 @@ import { useState, useEffect } from 'react';
 import { ref, onValue } from 'firebase/database';
 import { auth, db } from './config/firebase';
 import { Cat } from './types/Cat';
+import FriendshipProgress from './components/FriendshipProgress';
+import { getEncounterCount } from './utils/Encounters';
 
 type Props = NativeStackScreenProps<
   CollectionStackParamList,
@@ -56,6 +58,8 @@ export default function CatProfile({ route }: Props) {
 
         <Text style={styles.name}>{cat.name}</Text>
 
+        <FriendshipProgress cat={cat} />
+
         <Text style={styles.sectionTitle}>About</Text>
 
         <Text style={styles.description}>
@@ -71,7 +75,7 @@ export default function CatProfile({ route }: Props) {
 
         <Text style={styles.sectionTitle}>Encounter history</Text>
         <Text style={styles.encounterCount}>
-            Total encounters: {encounters.length}
+            Total encounters: {getEncounterCount(cat)}
         </Text>
 
         {encounters.length === 0 && (

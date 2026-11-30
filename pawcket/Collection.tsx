@@ -7,6 +7,7 @@ import { subscribeToCats } from './services/Cats';
 import { Cat } from './types/Cat';
 import { NativeStackScreenProps } from '@react-navigation/native-stack';
 import { CollectionStackParamList } from './types/Navigation';
+import { getFriendship } from './utils/Friendship';
 
 
 type Props = NativeStackScreenProps<
@@ -53,6 +54,7 @@ export default function Collection({ navigation }: Props) {
   }, [userId]);
 
   function renderCat({ item }: { item: Cat }) {
+    const friendship = getFriendship(item);
     return (
       <TouchableOpacity
         style={styles.catCard}
@@ -70,6 +72,10 @@ export default function Collection({ navigation }: Props) {
         )}
 
         <Text style={styles.catName}>{item.name}</Text>
+
+        <Text style={styles.friendshipLevel}>
+          Level {friendship.level} · {friendship.title}
+        </Text>
 
         <Text style={styles.catDescription}>
           {item.description}
@@ -182,5 +188,11 @@ const styles = StyleSheet.create({
     marginTop: 30,
     fontSize: 16,
     color: '#666',
+  },
+  friendshipLevel: {
+    fontSize: 12,
+    color: '#AD927B',
+    fontWeight: 'bold',
+    marginBottom: 5,
   },
 });

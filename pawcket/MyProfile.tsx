@@ -2,8 +2,10 @@ import { useState, useEffect } from 'react';
 import { View, Text, ScrollView, StyleSheet, ActivityIndicator, Image, TextInput, Button, Alert } from 'react-native';
 import { Ionicons } from '@expo/vector-icons';
 import { auth } from './config/firebase';
-import { subscribeToCats } from './services/cats';
+import { subscribeToCats } from './services/Cats';
 import { Cat } from './types/Cat';
+import { getEncounterCount } from './utils/Encounters';
+
 
 
 export default function MyProfile() {
@@ -38,15 +40,10 @@ export default function MyProfile() {
 
   const totalCats = cats.length;
 
-  const totalEncounters = cats.reduce((total, cat) => {
-    const encounters = Object.values(cat.encounters ?? {});
-
-    const hasFirstEncounter = encounters.some(
-      (encounter) => encounter.createdAt === cat.createdAt
-    );
-
-    return total + encounters.length + (hasFirstEncounter ? 0 : 1);
-  }, 0);
+  const totalEncounters = cats.reduce(
+    (total, cat) => total + getEncounterCount(cat),
+    0
+  );
 
   return (
     <ScrollView contentContainerStyle={styles.container}>

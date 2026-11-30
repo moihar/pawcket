@@ -5,7 +5,7 @@ import MapView, { Marker } from 'react-native-maps';
 import * as Location from 'expo-location';
 import { onAuthStateChanged } from 'firebase/auth';
 import { auth } from './config/firebase';
-import { subscribeToCats } from './services/cats';
+import { subscribeToCats } from './services/Cats';
 import { Cat } from './types/Cat';
 
 
@@ -69,13 +69,6 @@ export default function Map() {
         }}
         showsUserLocation={!!location}
         >
-        <Marker
-        coordinate={{
-            latitude: 60.201373, 
-            longitude: 24.934041}}
-            title='Haaga-Helia' 
-        />
-
 
         {cats.map((cat) => {
             const encounters = Object.values(cat.encounters ?? {});
