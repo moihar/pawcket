@@ -1,6 +1,5 @@
 import { useEffect, useState } from 'react';
-import { StatusBar } from 'expo-status-bar';
-import { StyleSheet, Text, View, Alert } from 'react-native';
+import { StyleSheet, Alert } from 'react-native';
 import MapView, { Marker } from 'react-native-maps';
 import * as Location from 'expo-location';
 import { onAuthStateChanged } from 'firebase/auth';
@@ -18,14 +17,28 @@ export default function Map() {
 
     useEffect(() => {
         (async () => {
-            let { status } = await Location.requestForegroundPermissionsAsync();
-            if (status !== 'granted') {
-                Alert.alert('No permission to get location')
-                return;
-            }
-            let location = await Location.getCurrentPositionAsync({});
-            setLocation(location);
+            try {
+                const { status } =
+                    await Location.requestForegroundPermissionsAsync();
 
+                if (status !== 'granted') {
+                    Alert.alert('No permission to get location');
+                    return;
+                }
+
+                const currentLocation =
+                    await Location.getCurrentPositionAsync({});
+
+                setLocation(currentLocation);
+
+            } catch (error) {
+                console.error('Error getting location:', error);
+
+                Alert.alert(
+                    'Location unavailable',
+                    'Could not retrieve your current location.'
+                );
+            }
         })();
     }, []);
 

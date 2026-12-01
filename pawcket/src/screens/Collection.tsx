@@ -1,4 +1,3 @@
-import { StatusBar } from 'expo-status-bar';
 import { useEffect, useState, useLayoutEffect } from 'react';
 import { StyleSheet, FlatList, Text, View, Image, ActivityIndicator, Alert, TouchableOpacity } from 'react-native';
 import { onAuthStateChanged } from 'firebase/auth';

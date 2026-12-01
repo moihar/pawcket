@@ -1,17 +1,16 @@
-import { View, Text, StyleSheet, TextInput, Image, Button, TouchableOpacity, ScrollView, Alert, ActivityIndicator, KeyboardAvoidingView, Platform } from 'react-native';
+import { View, Text, StyleSheet, TextInput, Image, TouchableOpacity, ScrollView, Alert, ActivityIndicator, KeyboardAvoidingView, Platform } from 'react-native';
 import { useState, useEffect } from 'react';
 
 import * as ImagePicker from 'expo-image-picker';
 import * as Location from 'expo-location';
 
-import { File } from 'expo-file-system';
 import { onAuthStateChanged } from 'firebase/auth';
 
 import { auth } from '../config/firebase';
 import { Cat } from '../types/Cat';
 import { subscribeToCats } from '../services/Cats';
 import { addEncounter } from '../services/Encounters';
-import { saveCatImage } from '../services/Images';
+import { saveCatImage, deleteCatImage } from '../services/Images';
 import { Ionicons, FontAwesome6 } from '@expo/vector-icons';
 
 import { Colors } from '../theme/Colors';
@@ -142,11 +141,7 @@ export default function AddEncounter() {
             console.error('Error saving encounter:', error);
 
             if (savedPhotoUri) {
-                try {
-                    new File(savedPhotoUri).delete();
-                } catch (deleteError) {
-                    console.error(deleteError);
-                }
+                deleteCatImage(savedPhotoUri);
             }
 
             Alert.alert('Error', 'Could not save the encounter.');

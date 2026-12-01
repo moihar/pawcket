@@ -1,5 +1,4 @@
-import { StatusBar } from 'expo-status-bar';
-import { StyleSheet, Text, View, ActivityIndicator } from 'react-native';
+import { StyleSheet, View } from 'react-native';
 import { NavigationContainer } from '@react-navigation/native';
 import { createBottomTabNavigator } from '@react-navigation/bottom-tabs';
 import { FontAwesome6, Ionicons } from '@expo/vector-icons';
@@ -30,7 +29,7 @@ export default function App() {
   useEffect(() => {
     const timer = setTimeout(() => {
       setShowSplash(false);
-    }, 2000);
+    }, 1500);
 
     return () => clearTimeout(timer);
   }, []);
@@ -168,16 +167,6 @@ const styles = StyleSheet.create({
     borderTopColor: Colors.vanilla,
     borderTopWidth: 1,
     paddingTop: Spacing.sm,
-  },
-
-  header: {
-    backgroundColor: Colors.cream,
-  },
-
-  headerTitle: {
-    color: Colors.espresso,
-    fontSize: 20,
-    fontWeight: '600',
   },
 
   tabIcon: {

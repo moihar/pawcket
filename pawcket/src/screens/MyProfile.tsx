@@ -1,5 +1,5 @@
 import { useState, useEffect } from 'react';
-import { View, Text, ScrollView, StyleSheet, ActivityIndicator, Image, TextInput, Button, Alert } from 'react-native';
+import { View, Text, ScrollView, StyleSheet, ActivityIndicator, TouchableOpacity, Image, Alert } from 'react-native';
 import { Ionicons } from '@expo/vector-icons';
 import { auth } from '../config/firebase';
 import { subscribeToCats } from '../services/Cats';
@@ -126,13 +126,22 @@ export default function MyProfile() {
           : 'Unknown'}
       </Text>
 
-      <View style={styles.logoutButton}>
-        <Button
-          title="Log out"
-          onPress={handleLogout}
-          color="#B85450"
+      <TouchableOpacity
+        style={styles.logoutButton}
+        onPress={handleLogout}
+        activeOpacity={0.8}
+        accessibilityRole="button"
+      >
+        <Ionicons
+          name="log-out-outline"
+          size={22}
+          color={Colors.espresso}
         />
-      </View>
+
+        <Text style={styles.logoutButtonText}>
+          Log out
+        </Text>
+      </TouchableOpacity>
 
 
     </ScrollView>
@@ -149,16 +158,6 @@ const styles = StyleSheet.create({
   profileSection: {
     alignItems: 'center',
     marginVertical: Spacing.xxl,
-  },
-
-  profileImage: {
-    width: 120,
-    height: 120,
-    borderRadius: Radius.round,
-    backgroundColor: Colors.vanilla,
-    justifyContent: 'center',
-    alignItems: 'center',
-    marginBottom: Spacing.lg,
   },
 
   name: {
@@ -214,13 +213,30 @@ const styles = StyleSheet.create({
   },
 
   logoutButton: {
+    flexDirection: 'row',
+    justifyContent: 'center',
+    alignItems: 'center',
+    gap: Spacing.sm,
+    backgroundColor: Colors.cream,
+    borderWidth: 1,
+    borderColor: Colors.cocoaBeige,
+    borderRadius: Radius.lg,
+    padding: Spacing.lg,
+    minHeight: 52,
     marginTop: Spacing.section,
     marginBottom: Spacing.xl,
+  },
+
+  logoutButtonText: {
+    fontSize: 16,
+    fontWeight: '500',
+    color: Colors.espresso,
   },
   portraitFrame: {
     padding: Spacing.xs,
     backgroundColor: Colors.vanilla,
     borderRadius: Radius.round,
+    marginBottom: Spacing.lg,
   },
   catPortrait: {
       width: 200,

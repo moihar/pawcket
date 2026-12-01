@@ -1,4 +1,4 @@
-import { View, Text, Image, ScrollView, StyleSheet, TextInput, Button, Alert, TouchableOpacity, ActivityIndicator } from 'react-native';
+import { View, Text, Image, ScrollView, StyleSheet, TextInput, Alert, TouchableOpacity, ActivityIndicator } from 'react-native';
 import { NativeStackScreenProps } from '@react-navigation/native-stack';
 import { CollectionStackParamList } from '../types/Navigation';
 import { useState, useEffect, useLayoutEffect } from 'react';
@@ -86,12 +86,6 @@ export default function CatProfile({ route, navigation }: Props) {
             ) : null,
         });
         }, [navigation, cat, editing, deleting, saving]);
-    
-    function startEditing() {
-        setEditedName(cat.name);
-        setEditedDescription(cat.description);
-        setEditing(true);
-    }
 
     function cancelEditing() {
         setEditing(false);
