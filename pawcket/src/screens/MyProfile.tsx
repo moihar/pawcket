@@ -63,11 +63,11 @@ export default function MyProfile() {
     <ScrollView contentContainerStyle={styles.container}>
 
       <View style={styles.profileSection}>
-        <View style={styles.profileImage}>
-          <Ionicons
-            name="person"
-            size={60}
-            color={Colors.cocoaBeige}
+        <View style={styles.portraitFrame}>
+          <Image
+            source={require('../../assets/noelle_ogendicht.png')}
+            style={styles.catPortrait}
+            resizeMode="cover"
           />
         </View>
 
@@ -216,5 +216,15 @@ const styles = StyleSheet.create({
   logoutButton: {
     marginTop: Spacing.section,
     marginBottom: Spacing.xl,
+  },
+  portraitFrame: {
+    padding: Spacing.xs,
+    backgroundColor: Colors.vanilla,
+    borderRadius: Radius.round,
+  },
+  catPortrait: {
+      width: 200,
+      height: 200,
+      borderRadius: Radius.round,
   },
 });
