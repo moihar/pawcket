@@ -60,7 +60,7 @@ export default function Map() {
 
   return (
     <MapView
-        style={{ width: '100%', height: '100%' }} 
+        style={styles.map}
         initialRegion={{
             latitude: 60.200692,
             longitude: 24.934302,
@@ -116,10 +116,7 @@ export default function Map() {
 }
 
 const styles = StyleSheet.create({
-  container: {
+  map: {
     flex: 1,
-    backgroundColor: '#fff',
-    alignItems: 'center',
-    justifyContent: 'center',
   },
 });

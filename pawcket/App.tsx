@@ -59,7 +59,7 @@ export default function App() {
           tabBarActiveTintColor: Colors.espresso,
           tabBarInactiveTintColor: Colors.warmGray,
           tabBarStyle: styles.tabBar,
-          tabBarLabelStyle: styles.tabBarLabel,
+          tabBarShowLabel: false,
 
           headerStyle: NavigationStyles.header,
           headerTitleStyle: NavigationStyles.headerTitle,
@@ -138,7 +138,6 @@ export default function App() {
           component={MyProfile}
           options={{
             title: 'My profile',
-            tabBarLabel: 'Profile',
             tabBarIcon: ({ color, size, focused }) => (
               <View
                 style={[
@@ -171,12 +170,6 @@ const styles = StyleSheet.create({
     paddingTop: Spacing.sm,
   },
 
-  tabBarLabel: {
-    fontSize: 11,
-    fontWeight: '500',
-    color: Colors.espresso,
-  },
-
   header: {
     backgroundColor: Colors.cream,
   },
@@ -188,8 +181,8 @@ const styles = StyleSheet.create({
   },
 
   tabIcon: {
-    width: 56,
-    height: 32,
+    width: 64,
+    height: 40,
     borderRadius: Radius.lg,
     justifyContent: 'center',
     alignItems: 'center',
