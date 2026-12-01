@@ -7,6 +7,10 @@ import { Cat } from '../types/Cat';
 import { getEncounterCount } from '../utils/Encounters';
 import { signOut } from 'firebase/auth';
 
+import { Colors } from '../theme/Colors';
+import { Spacing } from '../theme/Spacing';
+import { Radius } from '../theme/Radius';
+
 
 
 export default function MyProfile() {
@@ -63,7 +67,7 @@ export default function MyProfile() {
           <Ionicons
             name="person"
             size={60}
-            color="#AD927B"
+            color={Colors.cocoaBeige}
           />
         </View>
 
@@ -138,64 +142,79 @@ export default function MyProfile() {
 const styles = StyleSheet.create({
   container: {
     flexGrow: 1,
-    backgroundColor: '#fff',
-    padding: 20,
+    backgroundColor: Colors.cream,
+    padding: Spacing.xl,
   },
+
   profileSection: {
     alignItems: 'center',
-    marginVertical: 25,
+    marginVertical: Spacing.xxl,
   },
+
   profileImage: {
     width: 120,
     height: 120,
-    borderRadius: 60,
-    backgroundColor: '#f5f5f5',
+    borderRadius: Radius.round,
+    backgroundColor: Colors.vanilla,
     justifyContent: 'center',
     alignItems: 'center',
-    marginBottom: 15,
+    marginBottom: Spacing.lg,
   },
+
   name: {
-    fontSize: 26,
+    fontSize: 28,
     fontWeight: 'bold',
-    marginBottom: 5,
+    color: Colors.espresso,
+    textAlign: 'center',
+    marginBottom: Spacing.xs,
   },
+
   email: {
     fontSize: 14,
-    color: '#666',
+    color: Colors.espresso,
   },
+
   sectionTitle: {
     fontSize: 20,
     fontWeight: 'bold',
-    marginTop: 25,
-    marginBottom: 15,
+    color: Colors.espresso,
+    marginTop: Spacing.xxl,
+    marginBottom: Spacing.lg,
   },
+
   statsRow: {
     flexDirection: 'row',
-    gap: 15,
+    gap: Spacing.lg,
   },
+
   statCard: {
     flex: 1,
-    backgroundColor: '#f5f5f5',
-    borderRadius: 12,
-    padding: 20,
+    backgroundColor: Colors.vanilla,
+    borderRadius: Radius.lg,
+    padding: Spacing.xl,
     alignItems: 'center',
   },
+
   statNumber: {
-    fontSize: 30,
+    fontSize: 36,
     fontWeight: 'bold',
-    marginBottom: 5,
+    color: Colors.espresso,
+    marginBottom: Spacing.xs,
   },
+
   statLabel: {
     fontSize: 14,
-    color: '#666',
+    color: Colors.espresso,
     textAlign: 'center',
   },
+
   date: {
     fontSize: 16,
-    color: '#666',
+    color: Colors.espresso,
   },
+
   logoutButton: {
-    marginTop: 40,
-    marginBottom: 20,
+    marginTop: Spacing.section,
+    marginBottom: Spacing.xl,
   },
 });

@@ -1,10 +1,15 @@
 import { StatusBar } from 'expo-status-bar';
-import { StyleSheet, Text, View, Button, Image, Alert, TextInput, ScrollView } from 'react-native';
+import { StyleSheet, Text, View, Button, Image, Alert, TextInput, ScrollView, TouchableOpacity, ActivityIndicator, KeyboardAvoidingView, Platform } from 'react-native';
 import { useState } from 'react';
 import * as ImagePicker from 'expo-image-picker';
 import { addCat } from '../services/Cats';
 import { saveCatImage, deleteCatImage } from '../services/Images';
 import * as Location from 'expo-location';
+import { Ionicons } from '@expo/vector-icons';
+
+import { Colors } from '../theme/Colors';
+import { Spacing } from '../theme/Spacing';
+import { Radius } from '../theme/Radius';
 
 export default function AddCat() {
   const [imageUri, setImageUri] = useState<string | null>(null);
@@ -98,78 +103,342 @@ export default function AddCat() {
   }
 
   return (
-    <ScrollView contentContainerStyle={styles.container}>
-      <Text style={styles.title}>Add a Cat</Text>
+    <KeyboardAvoidingView
+      style={styles.screen}
+      behavior={Platform.OS === 'ios' ? 'padding' : undefined}
+    >
+      <ScrollView
+        contentContainerStyle={styles.container}
+        keyboardShouldPersistTaps="handled"
+        showsVerticalScrollIndicator={false}
+      >
+        <View style={styles.photoSection}>
+          {imageUri ? (
+            <Image
+              source={{ uri: imageUri }}
+              style={styles.image}
+              resizeMode="cover"
+            />
+          ) : (
+            <View style={styles.placeholder}>
+              <Ionicons
+                name="camera-outline"
+                size={48}
+                color={Colors.cocoaBeige}
+              />
 
-      <View style={styles.buttonContainer}>
-        <Button
-          title="Choose from Gallery"
-          onPress={pickImage}
-        />
+              <Text style={styles.placeholderTitle}>
+                Add a photograph
+              </Text>
 
-        <Button
-          title="Take a Photo"
-          onPress={takePhoto}
-        />
-      </View>
+              <Text style={styles.placeholderText}>
+                Capture your new discovery
+              </Text>
+            </View>
+          )}
 
-      {imageUri && (
-        <Image
-          source={{ uri: imageUri }}
-          style={styles.image}
-        />
-      )}
+          <View style={styles.photoActions}>
+            <TouchableOpacity
+              style={[
+                styles.photoButton,
+                styles.cameraButton,
+                saving && styles.disabledButton,
+              ]}
+              onPress={takePhoto}
+              disabled={saving}
+              accessibilityRole="button"
+            >
+              <Ionicons
+                name="camera-outline"
+                size={22}
+                color={Colors.espresso}
+              />
 
-      <TextInput
-        style={styles.input}
-        placeholder="Cat's name"
-        value={name}
-        onChangeText={setName}
-      />
+              <Text style={styles.buttonText}>
+                Camera
+              </Text>
+            </TouchableOpacity>
 
-      <TextInput
-        style={styles.input}
-        placeholder="Description (optional)"
-        value={description}
-        onChangeText={setDescription}
-        multiline
-      />
+            <TouchableOpacity
+              style={[
+                styles.photoButton,
+                styles.galleryButton,
+                saving && styles.disabledButton,
+              ]}
+              onPress={pickImage}
+              disabled={saving}
+              accessibilityRole="button"
+            >
+              <Ionicons
+                name="images-outline"
+                size={22}
+                color={Colors.espresso}
+              />
 
-      <Button
-        title={saving ? 'Saving...' : 'Save Cat'}
-        onPress={handleSaveCat}
-        disabled={saving}
-      />
-    </ScrollView>
+              <Text style={styles.buttonText}>
+                Gallery
+              </Text>
+            </TouchableOpacity>
+          </View>
+        </View>
+
+        <View style={styles.form}>
+          <Text style={styles.inputLabel}>
+            Cat name
+          </Text>
+
+          <TextInput
+            style={styles.input}
+            value={name}
+            onChangeText={setName}
+            placeholder="Give your new friend a name"
+            placeholderTextColor={Colors.warmGray}
+            autoCapitalize="words"
+            editable={!saving}
+            accessibilityLabel="Cat name"
+          />
+
+          <View style={styles.labelRow}>
+            <Text style={styles.inputLabel}>
+              Description
+            </Text>
+
+            <Text style={styles.optionalText}>
+              Optional
+            </Text>
+          </View>
+
+          <TextInput
+            style={[
+              styles.input,
+              styles.descriptionInput,
+            ]}
+            value={description}
+            onChangeText={setDescription}
+            placeholder="What makes this cat special?"
+            placeholderTextColor={Colors.warmGray}
+            multiline
+            editable={!saving}
+            accessibilityLabel="Cat description"
+          />
+        </View>
+
+        <View style={styles.locationSection}>
+          <Ionicons
+            name="location-outline"
+            size={26}
+            color={Colors.felineHazel}
+          />
+
+          <View style={styles.locationInfo}>
+            <Text style={styles.locationTitle}>
+              Encounter location
+            </Text>
+
+            <Text style={styles.locationText}>
+              Recorded automatically when saving.
+            </Text>
+          </View>
+        </View>
+
+        <TouchableOpacity
+          style={[
+            styles.saveButton,
+            saving && styles.disabledButton,
+          ]}
+          onPress={handleSaveCat}
+          disabled={saving}
+          accessibilityRole="button"
+        >
+          {saving ? (
+            <View style={styles.savingRow}>
+              <ActivityIndicator
+                size="small"
+                color={Colors.espresso}
+              />
+
+              <Text style={styles.saveButtonText}>
+                Collecting cat...
+              </Text>
+            </View>
+          ) : (
+            <Text style={styles.saveButtonText}>
+              Collect cat
+            </Text>
+          )}
+        </TouchableOpacity>
+      </ScrollView>
+    </KeyboardAvoidingView>
   );
 }
 
 const styles = StyleSheet.create({
-  container: {
+  screen: {
     flex: 1,
-    padding: 20,
-    backgroundColor: '#fff',
+    backgroundColor: Colors.cream,
   },
-  title: {
-    fontSize: 24,
-    fontWeight: 'bold',
-    marginBottom: 20,
+
+  container: {
+    flexGrow: 1,
+    paddingHorizontal: Spacing.lg,
+    paddingTop: Spacing.sm,
+    paddingBottom: Spacing.section,
   },
-  buttonContainer: {
-    gap: 15,
-    marginBottom: 20,
+
+  photoSection: {
+    marginBottom: Spacing.xxl,
   },
+
   image: {
-    width: 250,
-    height: 250,
-    borderRadius: 10,
-    alignSelf: 'center',
+    width: '100%',
+    aspectRatio: 5 / 4,
+    borderRadius: Radius.xl,
   },
-  input: {
+
+  placeholder: {
+    width: '100%',
+    aspectRatio: 5 / 4,
+    backgroundColor: Colors.vanilla,
+    borderRadius: Radius.xl,
+    justifyContent: 'center',
+    alignItems: 'center',
+    padding: Spacing.xl,
+  },
+
+  placeholderTitle: {
+    fontSize: 18,
+    fontWeight: '600',
+    color: Colors.espresso,
+    textAlign: 'center',
+    marginTop: Spacing.md,
+    marginBottom: Spacing.xs,
+  },
+
+  placeholderText: {
+    fontSize: 13,
+    color: Colors.espresso,
+    textAlign: 'center',
+  },
+
+  photoActions: {
+    flexDirection: 'row',
+    gap: Spacing.md,
+    marginTop: Spacing.md,
+  },
+
+  photoButton: {
+    flex: 1,
+    flexDirection: 'row',
+    alignItems: 'center',
+    justifyContent: 'center',
+    gap: Spacing.sm,
+    minHeight: 48,
+    padding: Spacing.md,
+    borderRadius: Radius.lg,
     borderWidth: 1,
-    borderColor: '#ccc',
-    padding: 12,
-    marginBottom: 15,
-    borderRadius: 5,
+  },
+
+  cameraButton: {
+    backgroundColor: Colors.vanilla,
+    borderColor: Colors.vanilla,
+  },
+
+  galleryButton: {
+    backgroundColor: Colors.cream,
+    borderColor: Colors.cocoaBeige,
+  },
+
+  buttonText: {
+    fontSize: 14,
+    fontWeight: '500',
+    color: Colors.espresso,
+  },
+
+  form: {
+    marginBottom: Spacing.lg,
+  },
+
+  inputLabel: {
+    fontSize: 15,
+    fontWeight: '500',
+    color: Colors.espresso,
+    marginBottom: Spacing.sm,
+  },
+
+  labelRow: {
+    flexDirection: 'row',
+    alignItems: 'baseline',
+    justifyContent: 'space-between',
+  },
+
+  optionalText: {
+    fontSize: 12,
+    color: Colors.espresso,
+  },
+
+  input: {
+    backgroundColor: Colors.cream,
+    borderWidth: 1,
+    borderColor: Colors.cocoaBeige,
+    borderRadius: Radius.md,
+    padding: Spacing.lg,
+    fontSize: 16,
+    color: Colors.espresso,
+    marginBottom: Spacing.lg,
+  },
+
+  descriptionInput: {
+    minHeight: 120,
+    textAlignVertical: 'top',
+  },
+
+  locationSection: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    gap: Spacing.md,
+    marginBottom: Spacing.xxl,
+  },
+
+  locationInfo: {
+    flex: 1,
+  },
+
+  locationTitle: {
+    fontSize: 14,
+    fontWeight: '600',
+    color: Colors.espresso,
+    marginBottom: Spacing.xs,
+  },
+
+  locationText: {
+    fontSize: 13,
+    lineHeight: 19,
+    color: Colors.espresso,
+  },
+
+  saveButton: {
+    backgroundColor: Colors.vanilla,
+    borderRadius: Radius.lg,
+    minHeight: 52,
+    padding: Spacing.lg,
+    alignItems: 'center',
+    justifyContent: 'center',
+  },
+
+  saveButtonText: {
+    fontSize: 16,
+    fontWeight: '600',
+    color: Colors.espresso,
+  },
+
+  savingRow: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    justifyContent: 'center',
+    gap: Spacing.sm,
+  },
+
+  disabledButton: {
+    opacity: 0.6,
   },
 });

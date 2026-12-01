@@ -13,19 +13,25 @@ export default function AddCatStack() {
       <Stack.Screen
         name="AddCatMenu"
         component={AddCatMenu}
-        options={{ title: 'Add Cat' }}
+        options={{
+          title: 'Add Cat',
+        }}
       />
 
       <Stack.Screen
         name="NewCat"
         component={AddCat}
-        options={{ title: 'Collect a new cat' }}
+        options={{
+          title: 'Collect a new cat',
+        }}
       />
 
       <Stack.Screen
         name="AddEncounter"
         component={AddEncounter}
-        options={{ title: 'Record an encounter' }}
+        options={{
+          title: 'Record an encounter',
+        }}
       />
     </Stack.Navigator>
   );

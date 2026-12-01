@@ -1,6 +1,19 @@
-import { View, Text, TouchableOpacity, StyleSheet } from 'react-native';
+import {
+  View,
+  Text,
+  ScrollView,
+  TouchableOpacity,
+  StyleSheet,
+} from 'react-native';
+
 import { NativeStackScreenProps } from '@react-navigation/native-stack';
+import { FontAwesome6, Ionicons } from '@expo/vector-icons';
+
 import { AddCatStackParamList } from '../types/Navigation';
+
+import { Colors } from '../theme/Colors';
+import { Spacing } from '../theme/Spacing';
+import { Radius } from '../theme/Radius';
 
 type Props = NativeStackScreenProps<
   AddCatStackParamList,
@@ -9,64 +22,167 @@ type Props = NativeStackScreenProps<
 
 export default function AddCatMenu({ navigation }: Props) {
   return (
-    <View style={styles.container}>
-      <Text style={styles.title}>
-        Who did you encounter today?
-      </Text>
+    <ScrollView
+      style={styles.screen}
+      contentContainerStyle={styles.container}
+      showsVerticalScrollIndicator={false}
+    >
+      <View style={styles.introduction}>
+        <Text style={styles.title}>
+          A new encounter
+        </Text>
+
+        <Text style={styles.subtitle}>
+          Have you met someone new or visited a familiar face?
+        </Text>
+      </View>
 
       <TouchableOpacity
-        style={styles.option}
+        style={[styles.card, styles.primaryCard]}
+        activeOpacity={0.8}
+        accessibilityRole="button"
         onPress={() => navigation.navigate('NewCat')}
       >
-        <Text style={styles.optionTitle}>
+        <View style={styles.cardHeader}>
+          <View style={styles.primaryIcon}>
+            <FontAwesome6
+              name="cat"
+              size={26}
+              color={Colors.espresso}
+            />
+          </View>
+
+          <Ionicons
+            name="arrow-forward"
+            size={24}
+            color={Colors.espresso}
+          />
+        </View>
+
+        <Text style={styles.cardTitle}>
           Collect a new cat
         </Text>
 
-        <Text style={styles.description}>
-          Add a new cat to your collection.
+        <Text style={styles.cardDescription}>
+          Add a new little discovery to your collection.
         </Text>
       </TouchableOpacity>
 
       <TouchableOpacity
-        style={styles.option}
+        style={[styles.card, styles.secondaryCard]}
+        activeOpacity={0.8}
+        accessibilityRole="button"
         onPress={() => navigation.navigate('AddEncounter')}
       >
-        <Text style={styles.optionTitle}>
+        <View style={styles.cardHeader}>
+          <View style={styles.secondaryIcon}>
+            <Ionicons
+              name="heart"
+              size={28}
+              color={Colors.dustyNose}
+            />
+          </View>
+
+          <Ionicons
+            name="arrow-forward"
+            size={24}
+            color={Colors.espresso}
+          />
+        </View>
+
+        <Text style={styles.cardTitle}>
           Record an encounter
         </Text>
 
-        <Text style={styles.description}>
-          Record another meeting with a familiar cat.
+        <Text style={styles.cardDescription}>
+          Make another memory with a cat you already know.
         </Text>
       </TouchableOpacity>
-    </View>
+    </ScrollView>
   );
 }
 
 const styles = StyleSheet.create({
-  container: {
+  screen: {
     flex: 1,
-    backgroundColor: '#fff',
-    padding: 20,
+    backgroundColor: Colors.cream,
   },
+
+  container: {
+    flexGrow: 1,
+    paddingHorizontal: Spacing.xl,
+    paddingTop: Spacing.xxl,
+    paddingBottom: Spacing.section,
+  },
+
+  introduction: {
+    marginBottom: Spacing.xxxl,
+  },
+
   title: {
-    fontSize: 24,
+    fontSize: 28,
     fontWeight: 'bold',
-    marginBottom: 25,
+    color: Colors.espresso,
+    marginBottom: Spacing.sm,
   },
-  option: {
-    backgroundColor: '#f5f5f5',
-    padding: 20,
-    borderRadius: 12,
-    marginBottom: 15,
+
+  subtitle: {
+    fontSize: 15,
+    lineHeight: 23,
+    color: Colors.espresso,
   },
-  optionTitle: {
+
+  card: {
+    borderRadius: Radius.xl,
+    padding: Spacing.xl,
+    marginBottom: Spacing.lg,
+  },
+
+  primaryCard: {
+    backgroundColor: Colors.vanilla,
+  },
+
+  secondaryCard: {
+    backgroundColor: Colors.cream,
+    borderWidth: 1,
+    borderColor: Colors.cocoaBeige,
+  },
+
+  cardHeader: {
+    flexDirection: 'row',
+    justifyContent: 'space-between',
+    alignItems: 'center',
+    marginBottom: Spacing.xl,
+  },
+
+  primaryIcon: {
+    width: 56,
+    height: 56,
+    borderRadius: Radius.round,
+    backgroundColor: Colors.cream,
+    justifyContent: 'center',
+    alignItems: 'center',
+  },
+
+  secondaryIcon: {
+    width: 56,
+    height: 56,
+    borderRadius: Radius.round,
+    backgroundColor: Colors.vanilla,
+    justifyContent: 'center',
+    alignItems: 'center',
+  },
+
+  cardTitle: {
     fontSize: 20,
-    fontWeight: 'bold',
-    marginBottom: 8,
+    fontWeight: '600',
+    color: Colors.espresso,
+    marginBottom: Spacing.sm,
   },
-  description: {
-    fontSize: 16,
-    color: '#666',
+
+  cardDescription: {
+    fontSize: 14,
+    lineHeight: 21,
+    color: Colors.espresso,
   },
 });

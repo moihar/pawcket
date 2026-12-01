@@ -1,9 +1,12 @@
-
 import { View, Text, StyleSheet } from 'react-native';
 import { Ionicons } from '@expo/vector-icons';
 
 import { Cat } from '../types/Cat';
 import { getFriendship } from '../utils/Friendship';
+
+import { Colors } from '../theme/Colors';
+import { Spacing } from '../theme/Spacing';
+import { Radius } from '../theme/Radius';
 
 type Props = {
   cat: Cat;
@@ -11,113 +14,118 @@ type Props = {
 
 export default function FriendshipProgress({ cat }: Props) {
   const friendship = getFriendship(cat);
+  const progress = Math.round(friendship.progress * 100);
 
   return (
     <View style={styles.container}>
-
       <View style={styles.header}>
-        <View style={styles.badge}>
-          <Ionicons
-            name="heart"
-            size={55}
-            color="#C68F8D"
-          />
+        <Ionicons
+          name="heart"
+          size={22}
+          color={Colors.dustyNose}
+        />
 
-          <Text style={styles.level}>
-            {friendship.level}
-          </Text>
-        </View>
+        <Text style={styles.friendshipTitle}>
+          {friendship.title}
+        </Text>
 
-        <View style={styles.info}>
-          <Text style={styles.label}>
-            Friendship level {friendship.level}
-          </Text>
-
-          <Text style={styles.title}>
-            {friendship.title}
-          </Text>
-
-          <Text style={styles.xp}>
-            {friendship.xp} friendship XP
-          </Text>
-        </View>
+        <Text style={styles.level}>
+          Level {friendship.level}
+        </Text>
       </View>
 
-      <View style={styles.progressBar}>
+      <View
+        style={styles.progressTrack}
+        accessibilityRole="progressbar"
+        accessibilityValue={{
+          min: 0,
+          max: 100,
+          now: progress,
+        }}
+      >
         <View
-            style={[
+          style={[
             styles.progressFill,
-            progressWidths[Math.round(friendship.progress * 100)],
-            ]}
+            progressWidths[progress],
+          ]}
         />
       </View>
 
-      <Text style={styles.nextLevel}>
-        {friendship.nextLevel
-          ? `${friendship.nextLevel.xp - friendship.xp} XP until ${friendship.nextLevel.title}`
-          : 'Maximum friendship level reached'}
-      </Text>
+      <View style={styles.footer}>
+        <Text style={styles.xp}>
+          {friendship.nextLevel
+            ? `${friendship.xp} / ${friendship.nextLevel.xp} XP`
+            : `${friendship.xp} XP`}
+        </Text>
 
+        <Text style={styles.nextLevel}>
+          {friendship.nextLevel
+            ? `Next: ${friendship.nextLevel.title}`
+            : 'Maximum level reached'}
+        </Text>
+      </View>
     </View>
   );
 }
 
 const styles = StyleSheet.create({
   container: {
-    backgroundColor: '#f5f5f5',
-    borderRadius: 12,
-    padding: 15,
-    marginVertical: 15,
+    backgroundColor: Colors.vanilla,
+    borderRadius: Radius.lg,
+    padding: Spacing.lg,
+    marginBottom: Spacing.xxl,
   },
+
   header: {
     flexDirection: 'row',
     alignItems: 'center',
-    marginBottom: 15,
+    gap: Spacing.sm,
+    marginBottom: Spacing.md,
   },
-  badge: {
-    width: 65,
-    height: 65,
-    justifyContent: 'center',
-    alignItems: 'center',
-    marginRight: 12,
-  },
-  level: {
-    position: 'absolute',
-    color: '#fff',
-    fontSize: 20,
-    fontWeight: 'bold',
-  },
-  info: {
+
+  friendshipTitle: {
     flex: 1,
+    fontSize: 18,
+    fontWeight: '600',
+    color: Colors.espresso,
   },
-  label: {
-    fontSize: 14,
-    color: '#666',
+
+  level: {
+    fontSize: 13,
+    color: Colors.espresso,
   },
-  title: {
-    fontSize: 20,
-    fontWeight: 'bold',
-    marginVertical: 3,
-  },
-  xp: {
-    fontSize: 14,
-    color: '#666',
-  },
-  progressBar: {
-    height: 12,
-    backgroundColor: '#e0e0e0',
-    borderRadius: 6,
+
+  progressTrack: {
+    height: 8,
+    backgroundColor: Colors.cream,
+    borderRadius: Radius.round,
     overflow: 'hidden',
   },
+
   progressFill: {
     height: '100%',
-    backgroundColor: '#C68F8D',
-    borderRadius: 6,
+    backgroundColor: Colors.dustyNose,
+    borderRadius: Radius.round,
   },
+
+  footer: {
+    flexDirection: 'row',
+    justifyContent: 'space-between',
+    alignItems: 'center',
+    gap: Spacing.sm,
+    marginTop: Spacing.md,
+  },
+
+  xp: {
+    fontSize: 12,
+    color: Colors.espresso,
+  },
+
   nextLevel: {
-    fontSize: 13,
-    color: '#666',
-    marginTop: 8,
+    flex: 1,
+    fontSize: 12,
+    color: Colors.espresso,
+    textAlign: 'right',
   },
 });
 

@@ -1,7 +1,10 @@
 import { useState } from 'react';
-import { View, Text, TextInput, Button, Alert, StyleSheet, TouchableOpacity } from 'react-native';
+import { View, Image, Text, TextInput, Button, Alert, StyleSheet, TouchableOpacity, ScrollView, KeyboardAvoidingView, Platform, ActivityIndicator } from 'react-native';
 import { signInWithEmailAndPassword, createUserWithEmailAndPassword } from 'firebase/auth';
 import { auth } from '../config/firebase';
+import { Colors } from '../theme/Colors';
+import { Spacing } from '../theme/Spacing';
+import { Radius } from '../theme/Radius';
 
 export default function Login() {
     const [email, setEmail] = useState('');
@@ -71,106 +74,230 @@ export default function Login() {
 
 
     return (
-        <View style={styles.container}>
-        <Text style={styles.title}>Pawcket</Text>
-
-        <Text style={styles.subtitle}>
-            {isRegistering ? 'Create an account' : 'Welcome back'}
-        </Text>
-
-        <TextInput
-            style={styles.input}
-            placeholder="Email"
-            value={email}
-            onChangeText={setEmail}
-            keyboardType="email-address"
-            autoCapitalize="none"
-            autoCorrect={false}
-            editable={!loading}
-        />
-
-        <TextInput
-            style={styles.input}
-            placeholder="Password"
-            value={password}
-            onChangeText={setPassword}
-            secureTextEntry
-            editable={!loading}
-        />
-
-        {isRegistering && (
-            <TextInput
-                style={styles.input}
-                placeholder="Confirm password"
-                value={confirmPassword}
-                onChangeText={setConfirmPassword}
-                secureTextEntry
-                editable={!loading}
-            />
-        )}
-
-        <Button
-            title={
-                loading ? 'Please wait...' : isRegistering ? 'Register' : 'Log in'
-            }
-            onPress={isRegistering ? handleRegister : handleLogin}
-            disabled={loading}
-        />
-
-
-        <TouchableOpacity
-            style={styles.switchButton}
-            disabled={loading}
-            onPress={() => {
-                setIsRegistering(!isRegistering);
-                setPassword('');
-                setConfirmPassword('');
-            }}
+        <KeyboardAvoidingView
+            style={styles.container}
+            behavior={Platform.OS === 'ios' ? 'padding' : undefined}
         >
-        <Text style={styles.switchText}>
-            {isRegistering ? 'Already have an account? Log in' : "Don't have an account? Register"}
-        </Text>
-        </TouchableOpacity>
+            <ScrollView
+                contentContainerStyle={styles.scrollContent}
+                keyboardShouldPersistTaps="handled"
+                showsVerticalScrollIndicator={false}
+            >
+                <View style={styles.brandSection}>
+                    <View style={styles.portraitFrame}>
+                        <Image
+                            source={require('../../assets/icon.png')}
+                            style={styles.catPortrait}
+                            resizeMode="cover"
+                        />
+                    </View>
+                    <Text style={styles.appName}>Pawcket</Text>
+                </View>
 
+                <View style={styles.form}>
+                    <Text style={styles.title}>
+                        {isRegistering
+                            ? 'Begin your journey'
+                            : 'Welcome back'}
+                    </Text>
 
+                    <Text style={styles.subtitle}>
+                        {isRegistering
+                            ? 'Start collecting your little encounters.'
+                            : 'Continue your cat collecting journey.'}
+                    </Text>
 
-        </View>
-    );
+                    <Text style={styles.inputLabel}>Email</Text>
+
+                    <TextInput
+                        style={styles.input}
+                        placeholder="Email address"
+                        placeholderTextColor={Colors.warmGray}
+                        value={email}
+                        onChangeText={setEmail}
+                        keyboardType="email-address"
+                        autoCapitalize="none"
+                        autoCorrect={false}
+                        editable={!loading}
+                    />
+
+                    <Text style={styles.inputLabel}>Password</Text>
+
+                    <TextInput
+                        style={styles.input}
+                        placeholder="Password"
+                        placeholderTextColor={Colors.warmGray}
+                        value={password}
+                        onChangeText={setPassword}
+                        secureTextEntry
+                        editable={!loading}
+                    />
+
+                    {isRegistering && (
+                        <>
+                            <Text style={styles.inputLabel}>Confirm password</Text>
+
+                            <TextInput
+                                style={styles.input}
+                                placeholder="Confirm password"
+                                placeholderTextColor={Colors.warmGray}
+                                value={confirmPassword}
+                                onChangeText={setConfirmPassword}
+                                secureTextEntry
+                                editable={!loading}
+                            />
+                        </>
+                    )}
+
+                    <TouchableOpacity
+                        style={[
+                            styles.primaryButton,
+                            loading && styles.disabledButton,
+                        ]}
+                        onPress={
+                            isRegistering
+                            ? handleRegister
+                            : handleLogin
+                        }
+                        disabled={loading}
+                    >
+                        {loading ? (
+                            <ActivityIndicator
+                                color={Colors.espresso}
+                            />
+                        ) : (
+                            <Text style={styles.primaryButtonText}>
+                            {isRegistering
+                                ? 'Create account'
+                                : 'Log in'}
+                            </Text>
+                        )}
+                    </TouchableOpacity>
+
+                    <View style={styles.switchSection}>
+                        <Text style={styles.switchText}>
+                            {isRegistering
+                            ? 'Already have an account?'
+                            : 'Do not have an account yet?'}
+                        </Text>
+
+                        <TouchableOpacity
+                            disabled={loading}
+                            onPress={() => {
+                                setIsRegistering(!isRegistering);
+                                setPassword('');
+                                setConfirmPassword('');
+                            }}
+                        >
+                            <Text style={styles.switchLink}>
+                                {isRegistering
+                                    ? 'Log in'
+                                    : 'Create an account'}
+                            </Text>
+                        </TouchableOpacity>
+                    </View>
+                </View>
+            </ScrollView>
+        </KeyboardAvoidingView>
+        );
 }
 
 const styles = StyleSheet.create({
     container: {
         flex: 1,
-        justifyContent: 'center',
-        backgroundColor: '#fff',
-        padding: 25,
+        backgroundColor: Colors.cream,
     },
-    title: {
+    scrollContent: {
+        flexGrow: 1,
+        justifyContent: 'center',
+        paddingHorizontal: Spacing.xxl,
+        paddingVertical: Spacing.section,
+    },
+    brandSection: {
+        alignItems: 'center',
+        marginBottom: Spacing.xxl,
+    },
+    appName: {
         fontSize: 36,
         fontWeight: 'bold',
-        textAlign: 'center',
-        marginBottom: 10,
+        color: Colors.espresso,
+        marginTop: Spacing.lg,
+    },
+    form: {
+        width: '100%',
+        maxWidth: 420,
+        alignSelf: 'center',
+    },
+    title: {
+        fontSize: 26,
+        fontWeight: 'bold',
+        color: Colors.espresso,
+        marginBottom: Spacing.sm,
     },
     subtitle: {
-        fontSize: 20,
-        textAlign: 'center',
-        marginBottom: 30,
+        fontSize: 14,
+        color: Colors.espresso,
+        marginBottom: Spacing.xxl,
+        lineHeight: 21,
+    },
+    inputLabel: {
+        fontSize: 14,
+        fontWeight: '500',
+        color: Colors.espresso,
+        marginBottom: Spacing.sm,
     },
     input: {
+        backgroundColor: Colors.cream,
         borderWidth: 1,
-        borderColor: '#ccc',
-        borderRadius: 8,
-        padding: 12,
+        borderColor: Colors.cocoaBeige,
+        borderRadius: Radius.md,
+        padding: Spacing.lg,
         fontSize: 16,
-        marginBottom: 15,
+        color: Colors.espresso,
+        marginBottom: Spacing.lg,
     },
-    switchButton: {
-        marginTop: 20,
-        padding: 10,
+    primaryButton: {
+        backgroundColor: Colors.vanilla,
+        borderRadius: Radius.lg,
+        padding: Spacing.lg,
+        alignItems: 'center',
+        justifyContent: 'center',
+        minHeight: 52,
+        marginTop: Spacing.sm,
+    },
+    primaryButtonText: {
+        fontSize: 16,
+        fontWeight: '600',
+        color: Colors.espresso,
+    },
+    disabledButton: {
+        opacity: 0.6,
+    },
+    switchSection: {
+        alignItems: 'center',
+        marginTop: Spacing.xxl,
+        gap: Spacing.sm,
     },
     switchText: {
         fontSize: 14,
+        color: Colors.espresso,
         textAlign: 'center',
-        color: '#666',
+    },
+    switchLink: {
+        fontSize: 14,
+        fontWeight: '600',
+        color: Colors.espresso,
+        textDecorationLine: 'underline',
+        paddingVertical: Spacing.xs,
+    },
+    portraitFrame: {
+        padding: Spacing.xs,
+        backgroundColor: Colors.vanilla,
+        borderRadius: Radius.round,
+    },
+    catPortrait: {
+        width: 200,
+        height: 200,
+        borderRadius: Radius.round,
     },
 });
